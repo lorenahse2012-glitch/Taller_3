@@ -1,0 +1,1951 @@
+---
+title: "Estadistica Inferencial"  # Título principal del documento
+subtitle: "TALLER 3"  # Subtítulo del documento
+date: today  # Fecha actual en formato español
+author:  # Información sobre los autores
+  - name: LEIDY LORENA GARCIA BARBOSA  # Nombres de los autores, separados por <br> para salto de línea en HTML
+    affiliation: "Escuela Superior de Administracion Publica"  # Afiliación de los autores (nombre de la universidad)
+    affiliation-url: "https://www.esap.edu.co/"  # URL que lleva a la página web de la universidad
+lang: es  # Idioma del documento, en este caso en español
+title-block-banner: "#FF1493"
+format:
+  html:  # Formato de salida en HTML
+    page-layout: full  # Configura el diseño de la página para usar el ancho completo
+    fontsize: 16pt  # Tamaño de la fuente del documento (16 puntos)
+    toc: true  # Activa la tabla de contenido
+    toc-location: right  # Ubicación de la tabla de contenido (a la izquierda)
+    number-sections: true  # Activa la numeración de las secciones
+    code-fold: true  # Permite ocultar el código, mostrando solo un resumen con "Ver código"
+    code-summary: "Ver código"  # El texto mostrado para los resúmenes de código oculto
+    html-math-method: katex  # Usa Katex para representar las fórmulas matemáticas en HTML
+    smooth-scroll: true  # Activa el desplazamiento suave al navegar por la página
+    link-external-icon: true  # Muestra un ícono en los enlaces externos
+    link-external-newwindow: true  # Los enlaces externos se abren en una nueva ventana
+    citations-hover: true  # Activa el efecto hover (desplegar) en las citas
+    footnotes-hover: true  # Activa el efecto hover (desplegar) en las notas al pie
+    theme: "dark"  # Opción de tema alternativo con mayor contraste
+    highlight-style: "Monokai"  # Resaltado de código con contraste
+    code-overflow: "scroll"  # Controla desbordamiento de código en pantallas pequeñas
+    favicon: "favicon.ico"  # Favicon para el sitio web
+    background-color: "#EDA698"  # Fondo azul baby para todo el documento
+    text-align: justify  # Alineación justificada para el texto
+    color: "#333333"  # Color del texto (gris oscuro para mejorar la legibilidad)
+    link-color: "#3892f8"  # Color de los enlaces (azul)
+    heading-color: "#3892f8"  # Color de los encabezados (azul)
+editor: visual  # Usa el editor visual para la creación del documento en RStudio
+knitr:
+  opts_chunk:  # Opciones predeterminadas para los bloques de código (chunks) de R
+    message: false  # Mostrar mensajes generados por el código
+    warning: false  # Mostrar advertencias si es necesario
+    fig.align: "center"  # Alinea las figuras generadas al centro
+    fig.width: 6  # Ajusta el tamaño de las figuras a 6 unidades
+    fig.height: 6  # Ajusta la altura de las figuras a 6 unidades
+    out.width: "70%"  # Asegura que las figuras se adapten al 70% del ancho disponible
+---
+
+
+```{=html}
+<div style="position: absolute; top: 10px; right: 10px;">
+  <img src="Logo_esap.png" alt="Logo Escuela Superior De Administracion Publica" style="width: 250px; height: auto;">
+</div>
+```
+
+```{=html}
+<style type="text/css">
+  body {
+    font-size: 130%;
+    text-align: justify;
+  }
+</style>
+
+```
+
+
+```{r}
+# Verificar, instalar y activar el paquete "tidyverse"
+if (!require(tidyverse)) {
+  install.packages("tidyverse")
+}
+library(tidyverse)
+
+# Verificar, instalar y activar el paquete "kableExtra"
+if (!require(kableExtra)) {
+  install.packages("kableExtra")
+}
+library(kableExtra)
+
+# Verificar, instalar y activar el paquete "readxl"
+if (!require(readxl)) {
+  install.packages("readxl")
+}
+library(readxl)
+```
+
+# .Media con varianza conocida
+
+**Ejercicio**
+
+En una secretaría de salud municipal se estudia el tiempo promedio (en días) que tarda la aprobación de una solicitud médica.
+
+Se conoce que la varianza poblacional es de 25 días².
+
+Se toma una muestra de 49 solicitudes y se obtiene un tiempo promedio de 18 días.
+
+Calcule el intervalo de confianza al 95% para el tiempo promedio de aprobación.
+
+
+**Datos**
+
+* Media muestral:
+
+$$[
+bar{x} = 18
+]$$
+
+
+* Varianza poblacional:
+
+$$[
+sigma^2 = 25
+]$$
+
+* Desviación estándar poblacional:
+
+$$[
+sigma = sqrt{25} = 5
+]$$
+
+* Tamaño de muestra:
+
+$$[
+n = 49
+]$$
+
+* Nivel de confianza:
+
+$$[
+95%
+]$$
+
+* Valor crítico:
+
+$$[
+z_{alpha/2} = 1.96
+]$$
+
+
+**Fórmula**
+
+El intervalo de confianza para la media con varianza conocida es:
+
+$$bar{x} pm z_{alpha/2}frac{sigma}{sqrt{n}}$$
+
+
+**Calcular el error estándar**
+
+$$[
+frac{sigma}{sqrt{n}}=
+frac{5}{sqrt{49}}
+]$$
+
+$$[
+frac{5}{7}=0.7143
+]$$
+
+
+**Multiplicar por el valor crítico**
+
+$$[
+1.96(0.7143)=1.40
+]$$
+
+**Construir el intervalo**
+
+$$[
+18 pm 1.40
+]$$
+
+Límite inferior:
+
+$$[
+18-1.40=16.60
+]$$
+
+Límite superior:
+
+$$[
+18+1.40=19.40
+]$$
+
+
+**Intervalo de confianza (95%)**
+
+$$[
+[16.60, 19.40]
+]$$
+
+
+**Resultado esperado (aprox)**
+
+*Intervalo:*
+
+$$[
+[16.60, 19.40]
+]$$
+
+
+**Interpretación**
+
+Con un 95% de confianza, el tiempo promedio real de aprobación de solicitudes médicas en la secretaría de salud se encuentra entre 16.60 y 19.40 días.
+
+
+```{r}
+# Datos
+media <- 18
+sigma <- 5
+n <- 49
+z <- 1.96
+
+# Error estándar
+error <- z * (sigma / sqrt(n))
+
+# Intervalo
+LI <- media - error
+LS <- media + error
+
+cat("Intervalo de confianza (95%): [", LI, ",", LS, "]")
+
+
+```
+
+
+**Gráfica** 
+
+```{r}
+# Datos
+media <- 18
+sigma <- 5
+n <- 49
+z <- 1.96
+
+# Error y límites
+error <- z * (sigma / sqrt(n))
+LI <- media - error
+LS <- media + error
+
+# Valores de la curva normal
+x <- seq(media - 4*sigma, media + 4*sigma, length=1000)
+y <- dnorm(x, mean=media, sd=sigma)
+
+# Graficar campana de Gauss
+plot(x, y,
+     type="l",
+     lwd=2,
+     main="Intervalo de Confianza al 95%",
+     xlab="Tiempo promedio de aprobación",
+     ylab="Densidad")
+
+# Área del intervalo de confianza
+x_ic <- seq(LI, LS, length=1000)
+y_ic <- dnorm(x_ic, mean=media, sd=sigma)
+
+polygon(c(LI, x_ic, LS),
+        c(0, y_ic, 0),
+        density=20)
+
+# Líneas verticales
+abline(v=LI, lty=2, lwd=2)
+abline(v=LS, lty=2, lwd=2)
+abline(v=media, lwd=2)
+
+# Etiquetas
+text(LI, 0.01, paste("LI =", round(LI,2)), pos=4)
+text(LS, 0.01, paste("LS =", round(LS,2)), pos=2)
+text(media, 0.08, "Media", pos=3)
+```
+
+
+# Media con varianza desconocida
+
+**Ejercicio**
+
+Un investigador del sector educativo desea estimar el gasto promedio mensual en material pedagógico de varias instituciones públicas.
+
+Se toma una muestra de 12 instituciones y se obtienen los siguientes gastos (en miles de pesos):
+
+$$
+3200, 3500, 3300, 3400, 3600, 3550, 3450, 3350, 3250, 3100, 3700, 3600
+$$
+
+Calcule el intervalo de confianza al 95% para la media poblacional.
+
+
+**Fórmula**
+
+Cuando la varianza poblacional es desconocida se utiliza la distribución t de Student:
+
+$$bar{x} pm t_{(alpha/2,n-1)}frac{s}{sqrt{n}}$$
+
+**Datos**
+
+* Tamaño de muestra:
+
+$$
+n=12
+$$
+
+* Grados de libertad:
+
+$$
+gl=11
+$$
+
+* Valor crítico:
+
+$$
+t_{0.025,11}=2.201
+$$
+
+**Calcular la media**
+
+$$bar{x}=frac{sum x_i}{n}$$
+
+$$
+bar{x}=3416.667
+$$
+
+**Calcular la desviación estándar**
+
+$$
+s=182.5742
+$$
+
+**Calcular el error estándar**
+
+$$frac{s}{sqrt{n}}$$
+
+
+$$
+EE=frac{182.5742}{sqrt{12}}
+$$
+
+$$
+EE=52.70463
+$$
+
+**Calcular el margen de error**
+
+$$
+2.201(52.70463)=115.999
+$$
+
+**Construir el intervalo**
+
+$$
+3416.667 pm 115.999
+$$
+
+Límite inferior:
+
+$$
+3300.665
+$$
+
+Límite superior:
+
+$$
+3532.669
+$$
+
+
+**Intervalo de confianza (95%)**
+
+$$
+3300.665, 3532.669
+$$
+
+**Resultado esperado (aprox)**
+
+$$
+3301, 3533
+$$
+
+**Interpretación**
+
+Con un 95% de confianza, el gasto promedio real mensual en material pedagógico de las instituciones públicas se encuentra entre 3.300.665 y 3.532.669 miles de pesos.
+
+**Resultados estadísticos**
+
+Media:
+
+$$
+3416.667
+$$
+
+Desviación estándar:
+
+$$
+182.5742
+$$
+
+Error estándar:
+
+$$
+52.70463
+$$
+
+Límite inferior:
+
+$$
+3300.665
+$$
+
+Límite superior:
+
+$$
+3532.669
+$$
+
+```{r}
+id="n8t4dq"
+# Datos
+gastos <- c(3200,3500,3300,3400,3600,3550,
+            3450,3350,3250,3100,3700,3600)
+
+# Estadísticos
+media <- mean(gastos)
+s <- sd(gastos)
+n <- length(gastos)
+
+# Valor crítico t
+t <- qt(0.975, df=n-1)
+
+# Intervalo
+ee <- s / sqrt(n)
+error <- t * ee
+
+LI <- media - error
+LS <- media + error
+
+# Curva normal
+x <- seq(media - 4*s, media + 4*s, length=1000)
+y <- dnorm(x, mean=media, sd=s)
+
+# Gráfica campana de Gauss
+plot(x, y,
+     type="l",
+     lwd=4,
+     col="purple",
+     main="Intervalo de Confianza al 95%",
+     xlab="Gasto promedio mensual",
+     ylab="Densidad")
+
+# Área sombreada
+x_ic <- seq(LI, LS, length=1000)
+y_ic <- dnorm(x_ic, mean=media, sd=s)
+
+polygon(c(LI, x_ic, LS),
+        c(0, y_ic, 0),
+        col="pink",
+        border="purple")
+
+# Líneas verticales
+abline(v=LI,
+       col="orange",
+       lwd=3,
+       lty=2)
+
+abline(v=LS,
+       col="orange",
+       lwd=3,
+       lty=2)
+
+abline(v=media,
+       col="darkgreen",
+       lwd=4)
+
+# Etiquetas
+text(LI, 0.0005,
+     paste("LI =", round(LI,2)),
+     col="orange",
+     pos=4)
+
+text(LS, 0.0005,
+     paste("LS =", round(LS,2)),
+     col="orange",
+     pos=2)
+
+text(media, 0.0022,
+     "Media",
+     col="darkgreen",
+     pos=3)
+```
+
+# Proporción poblacional
+
+**Ejercicio**
+
+Una alcaldía municipal realiza una encuesta para evaluar la percepción ciudadana sobre la calidad del servicio de transporte público.
+
+De 500 ciudadanos encuestados, 360 afirmaron estar satisfechos con el servicio.
+
+Calcule el intervalo de confianza al 95% para la proporción poblacional de ciudadanos satisfechos.
+
+
+**Fórmula**
+
+Para el intervalo de confianza de una proporción poblacional se utiliza:
+
+$$hat{p} pm z_{alpha/2}sqrt{frac{hat{p}(1-hat{p})}{n}}$$
+
+**Datos**
+
+* Tamaño de muestra:
+
+$$
+n=500
+$$
+
+* Ciudadanos satisfechos:
+
+$$
+x=360
+$$
+
+* Nivel de confianza:
+
+$$
+95%
+$$
+
+* Valor crítico:
+
+$$
+z_{0.025}=1.96
+$$
+
+
+**Calcular la proporción muestral**
+
+$$hat{p}=frac{x}{n}$$
+
+$$
+hat{p}=frac{360}{500}
+$$
+
+$$
+hat{p}=0.72
+$$
+
+
+**Calcular el error estándar**
+
+$$sqrt{frac{hat{p}(1-hat{p})}{n}}$$
+
+$$
+sqrt{frac{0.72(1-0.72)}{500}}
+$$
+
+$$
+sqrt{frac{0.2016}{500}}
+$$
+
+$$
+sqrt{0.0004032}
+$$
+
+$$
+0.02008
+$$
+
+
+**Calcular el margen de error**
+
+$$
+1.96(0.02008)
+$$
+
+$$
+0.03936
+$$
+
+**Construir el intervalo**
+
+$$
+0.72 pm 0.03936
+$$
+
+Límite inferior:
+
+$$
+0.68064
+$$
+
+Límite superior:
+
+$$
+0.75936
+$$
+
+**Intervalo de confianza (95%)**
+
+$$
+0.68064, 0.75936
+$$
+
+
+**Resultado esperado (aprox)**
+
+$$
+0.681, 0.759
+$$
+
+
+**Interpretación**
+
+Con un 95% de confianza, entre el 68.1% y el 75.9% de la población está satisfecha con el servicio de transporte público.
+
+
+**Resultados estadísticos**
+
+Proporción:
+
+$$
+0.72
+$$
+
+Error estándar:
+
+$$
+0.02008
+$$
+
+Límite inferior:
+
+$$
+0.68064
+$$
+
+Límite superior:
+
+$$
+0.75936
+$$
+
+```{r}
+# Datos
+n <- 500
+x <- 360
+
+# Proporción muestral
+p <- x / n
+
+# Valor crítico
+z <- 1.96
+
+# Error estándar
+ee <- sqrt((p * (1 - p)) / n)
+
+# Margen de error
+error <- z * ee
+
+# Intervalo
+LI <- p - error
+LS <- p + error
+
+# Resultados
+cat("Proporción:", p, "\n")
+cat("Error estándar:", ee, "\n")
+cat("Límite inferior:", LI, "\n")
+cat("Límite superior:", LS, "\n")
+
+```
+
+```{r}
+# Datos
+n <- 500
+x <- 360
+
+# Proporción
+p <- x / n
+
+# Valor crítico
+z <- 1.96
+
+# Error estándar
+ee <- sqrt((p * (1 - p)) / n)
+
+# Intervalo
+error <- z * ee
+
+LI <- p - error
+LS <- p + error
+
+# Curva normal
+x_vals <- seq(p - 4*ee, p + 4*ee, length=1000)
+y_vals <- dnorm(x_vals, mean=p, sd=ee)
+
+# Gráfica
+plot(x_vals, y_vals,
+     type="l",
+     lwd=4,
+     col="darkblue",
+     main="Intervalo de Confianza al 95%",
+     xlab="Proporción de satisfacción",
+     ylab="Densidad")
+
+# Área sombreada
+x_ic <- seq(LI, LS, length=1000)
+y_ic <- dnorm(x_ic, mean=p, sd=ee)
+
+polygon(c(LI, x_ic, LS),
+        c(0, y_ic, 0),
+        col="skyblue",
+        border="blue")
+
+# Líneas verticales
+abline(v=LI,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=LS,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=p,
+       col="darkgreen",
+       lwd=4)
+
+# Etiquetas
+text(LI, 1,
+     paste("LI =", round(LI,3)),
+     col="red",
+     pos=4)
+
+text(LS, 1,
+     paste("LS =", round(LS,3)),
+     col="red",
+     pos=2)
+
+text(p, 18,
+     "Proporción",
+     col="darkgreen",
+     pos=3)
+
+```
+
+# Varianza poblacional
+
+**Ejercicio**
+
+Una secretaría de movilidad desea evaluar la variabilidad en los tiempos de atención de trámites de licencias de conducción.
+
+Se toma una muestra de 20 ciudadanos y se obtiene una varianza muestral de:
+
+$$
+s^2 = 16 text{minutos}^2
+$$
+
+Suponiendo normalidad, calcule el intervalo de confianza al 95% para la varianza poblacional.
+
+
+**Fórmulas**
+
+Para el intervalo de confianza de la varianza poblacional se utiliza la distribución Chi-cuadrado:
+
+$$L_i=frac{(n-1)s^2}{chi^2_{alpha/2}}$$
+
+$$L_s=frac{(n-1)s^2}{chi^2_{1-alpha/2}}$$
+
+
+**Datos**
+
+* Tamaño de muestra:
+
+$$
+n=20
+$$
+
+* Varianza muestral:
+
+$$
+s^2=16
+$$
+
+* Nivel de confianza:
+
+$$
+95%
+$$
+
+* Grados de libertad:
+
+$$
+gl=n-1=19
+$$
+
+* Valores críticos Chi-cuadrado:
+
+$$
+chi^2_{0.025}=32.852
+$$
+
+$$
+chi^2_{0.975}=8.907
+$$
+
+
+**Calcular el numerador**
+
+$$
+(n-1)s^2
+$$
+
+$$
+(19)(16)=304
+$$
+
+**Calcular el límite inferior**
+
+$$
+L_i=frac{304}{32.852}
+$$
+
+$$
+L_i=9.25353
+$$
+
+
+**Calcular el límite superior**
+
+$$
+L_s=frac{304}{8.907}
+$$
+
+$$
+L_s=34.13231
+$$
+
+**Intervalo de confianza (95%)**
+
+$$
+9.25353, 34.13231
+$$
+
+**Resultado esperado (aprox)**
+
+$$
+9.25, 34.13
+$$
+
+**Interpretación**
+
+Con un 95% de confianza, la variabilidad real en los tiempos de atención de trámites se encuentra entre 9.25 y 34.13 minutos².
+
+
+**Resultados estadísticos**
+
+Límite inferior:
+
+$$
+9.25353
+$$
+
+Límite superior:
+
+$$
+34.13231
+$$
+
+```{r}
+# Datos
+n <- 20
+s2 <- 16
+alpha <- 0.05
+
+# Grados de libertad
+gl <- n - 1
+
+# Valores críticos Chi-cuadrado
+chi_sup <- qchisq(alpha/2, gl, lower.tail = FALSE)
+chi_inf <- qchisq(1 - alpha/2, gl)
+
+# Intervalo
+LI <- (gl * s2) / chi_sup
+LS <- (gl * s2) / chi_inf
+
+# Resultados
+cat("Límite inferior:", LI, "\n")
+cat("Límite superior:", LS, "\n")
+
+
+```
+
+```{r}
+# Datos
+n <- 20
+s2 <- 16
+alpha <- 0.05
+
+# Grados de libertad
+gl <- n - 1
+
+# Valores críticos
+chi_sup <- qchisq(alpha/2, gl, lower.tail = FALSE)
+chi_inf <- qchisq(1 - alpha/2, gl)
+
+# Intervalo
+LI <- (gl * s2) / chi_sup
+LS <- (gl * s2) / chi_inf
+
+# Curva Chi-cuadrado
+x <- seq(0, 50, length=1000)
+y <- dchisq(x, df=gl)
+
+# Gráfica
+plot(x, y,
+     type="l",
+     lwd=4,
+     col="darkblue",
+     main="Intervalo de Confianza para la Varianza",
+     xlab="Varianza",
+     ylab="Densidad")
+
+# Área sombreada
+x_ic <- seq(LI, LS, length=1000)
+y_ic <- dchisq(x_ic, df=gl)
+
+polygon(c(LI, x_ic, LS),
+        c(0, y_ic, 0),
+        col="lightblue",
+        border="blue")
+
+# Líneas verticales
+abline(v=LI,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=LS,
+       col="red",
+       lwd=3,
+       lty=2)
+
+# Etiquetas
+text(LI, 0.03,
+     paste("LI =", round(LI,2)),
+     col="red",
+     pos=4)
+
+text(LS, 0.03,
+     paste("LS =", round(LS,2)),
+     col="red",
+     pos=2)
+
+```
+
+
+# Diferencia de medias (Varianzas conocidas)
+
+**Ejercicio**
+
+La Secretaría de Educación desea comparar el tiempo promedio (en días) que tardan dos municipios en procesar solicitudes de becas estudiantiles.
+
+**Municipio A**
+
+* Media muestral = 28 días
+* Varianza conocida = 49 días²
+* Tamaño de muestra:
+
+$$
+n_1 = 50
+$$
+
+**Municipio B**
+
+* Media muestral = 24 días
+* Varianza conocida = 36 días²
+* Tamaño de muestra:
+
+$$
+n_2 = 45
+$$
+
+Calcule el intervalo de confianza al 95% para la diferencia de medias:
+
+$$
+(mu_1-mu_2)
+$$
+
+
+**Fórmula**
+
+Para dos medias con varianzas poblacionales conocidas:
+
+$$(bar{x}_1-bar{x}2)pm z{alpha/2}sqrt{frac{sigma_1^2}{n_1}+frac{sigma_2^2}{n_2}}$$
+
+**Datos**
+
+$$
+bar{x}_1=28
+$$
+
+$$
+bar{x}_2=24
+$$
+
+$$
+sigma_1^2=49
+$$
+
+$$
+sigma_2^2=36
+$$
+
+$$
+n_1=50
+$$
+
+$$
+n_2=45
+$$
+
+$$
+z_{0.025}=1.96
+$$
+
+**Diferencia de medias**
+
+$$
+bar{x}_1-bar{x}_2
+$$
+
+$$
+28-24=4
+$$
+
+**Calcular el error estándar**
+
+$$
+sqrt{frac{49}{50}+frac{36}{45}}
+$$
+
+$$
+sqrt{0.98+0.80}
+$$
+
+$$
+sqrt{1.78}
+$$
+
+$$
+1.3342
+$$
+
+**Calcular el margen de error**
+
+$$
+1.96(1.3342)
+$$
+
+$$
+2.615
+$$
+
+**Construir el intervalo**
+
+$$
+4 pm 2.615
+$$
+
+Límite inferior:
+
+$$
+1.385
+$$
+
+Límite superior:
+
+$$
+6.615
+$$
+
+**Intervalo de confianza (95%)**
+
+$$
+1.39, 6.62
+$$
+
+
+
+**Resultado esperado (aprox)**
+
+$$
+1.39, 6.62
+$$
+
+
+**Interpretación**
+
+Con un nivel de confianza del 95%, se estima que la diferencia en los tiempos promedio de procesamiento de solicitudes entre el Municipio A y el Municipio B se encuentra entre 1.39 y 6.62 días.
+
+Dado que el intervalo no contiene el valor cero, existe evidencia de una diferencia significativa entre ambos municipios.
+
+En particular, el Municipio A presenta tiempos promedio más altos que el Municipio B.
+
+
+
+```{r}
+# Datos
+media1 <- 28
+media2 <- 24
+
+sigma1_2 <- 49
+sigma2_2 <- 36
+
+n1 <- 50
+n2 <- 45
+
+z <- 1.96
+
+# Diferencia de medias
+dif <- media1 - media2
+
+# Error estándar
+ee <- sqrt((sigma1_2/n1) + (sigma2_2/n2))
+
+# Margen de error
+error <- z * ee
+
+# Intervalo
+LI <- dif - error
+LS <- dif + error
+
+cat("IC 95%:", round(LI,2), "-", round(LS,2))
+
+
+```
+
+**Resultados**
+
+Diferencia de medias:
+
+$$
+4
+$$
+
+Error estándar:
+
+$$
+1.3342
+$$
+
+Límite inferior:
+
+$$
+1.385
+$$
+
+Límite superior:
+
+$$
+6.615
+$$
+
+
+**Gráfica** 
+
+```{r}
+# Datos
+media1 <- 28
+media2 <- 24
+
+sigma1_2 <- 49
+sigma2_2 <- 36
+
+n1 <- 50
+n2 <- 45
+
+z <- 1.96
+
+# Diferencia de medias
+dif <- media1 - media2
+
+# Error estándar
+ee <- sqrt((sigma1_2/n1) + (sigma2_2/n2))
+
+# Margen de error
+error <- z * ee
+
+# Intervalo
+LI <- dif - error
+LS <- dif + error
+
+cat("IC 95%:", round(LI,2), "-", round(LS,2))
+
+
+```
+
+```{r}
+# Datos
+media1 <- 28
+media2 <- 24
+
+sigma1_2 <- 49
+sigma2_2 <- 36
+
+n1 <- 50
+n2 <- 45
+
+z <- 1.96
+
+# Cálculos
+dif <- media1 - media2
+
+ee <- sqrt((sigma1_2/n1) + (sigma2_2/n2))
+
+error <- z * ee
+
+LI <- dif - error
+LS <- dif + error
+
+# Curva normal
+x <- seq(dif - 4*ee, dif + 4*ee, length=1000)
+y <- dnorm(x, mean=dif, sd=ee)
+
+# Gráfica
+plot(x, y,
+     type="l",
+     lwd=4,
+     col="darkviolet",
+     main="IC 95% para la Diferencia de Medias",
+     xlab="Diferencia de medias",
+     ylab="Densidad")
+
+# Área sombreada
+x_ic <- seq(LI, LS, length=1000)
+y_ic <- dnorm(x_ic, mean=dif, sd=ee)
+
+polygon(c(LI, x_ic, LS),
+        c(0, y_ic, 0),
+        col="plum",
+        border="purple")
+
+# Líneas verticales
+abline(v=LI,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=LS,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=dif,
+       col="darkgreen",
+       lwd=4)
+
+# Etiquetas
+text(LI, 0.15,
+     paste("LI =", round(LI,2)),
+     col="red",
+     pos=4)
+
+text(LS, 0.15,
+     paste("LS =", round(LS,2)),
+     col="red",
+     pos=2)
+
+text(dif, 0.30,
+     "Diferencia",
+     col="darkgreen",
+     pos=3)
+
+title(sub = "IC 95%: 1.39 - 6.62")
+```
+
+
+# Diferencia de medias (Varianzas iguales desconocidas)
+
+**Ejercicio**
+
+La Secretaría de Planeación de un departamento desea comparar el tiempo promedio (en días) de aprobación de proyectos de inversión entre dos modalidades de gestión:
+
+*Modalidad A:* Trámite tradicional en físico.
+
+*Modalidad B:* Trámite digital mediante plataforma electrónica.
+
+Se tomó una muestra independiente de proyectos en cada modalidad y se registraron los siguientes resultados:
+
+**Datos**
+
+*Modalidad A*
+
+* Media muestral:
+
+$$
+bar{x}_1=35
+$$
+
+
+
+* Desviación estándar:
+
+$$
+s_1=6
+$$
+
+* Tamaño de muestra:
+
+$$
+n_1=25
+$$
+
+*Modalidad B*
+
+* Media muestral:
+
+$$
+bar{x}_2=27
+$$
+
+* Desviación estándar:
+
+$$
+s_2=5
+$$
+
+* Tamaño de muestra:
+
+$$
+n_2=20
+$$
+
+Calcule el intervalo de confianza al 95% para la diferencia de medias suponiendo que las varianzas poblacionales son iguales.
+
+**Fórmula**
+
+Primero se calcula la desviación estándar combinada:
+
+$$S_p=sqrt{frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}}$$
+
+Luego el intervalo de confianza:
+
+$$(bar{x}_1-bar{x}2)pm t{alpha/2,n_1+n_2-2}S_psqrt{frac{1}{n_1}+frac{1}{n_2}}$$
+
+
+**Diferencia de medias**
+
+$$
+35-27=8
+$$
+
+
+**Calcular la varianza combinada**
+
+$$
+S_p=
+sqrt{
+frac{
+(25-1)(6^2)+(20-1)(5^2)
+}
+{25+20-2}
+}
+$$
+
+$$
+S_p=
+sqrt{
+frac{
+864+475
+}
+{43}
+}
+$$
+
+$$
+S_p=
+sqrt{31.14}
+$$
+
+$$
+S_p=5.58
+$$
+
+**Error estándar**
+
+$$
+EE=
+5.58
+sqrt{
+frac1{25}+frac1{20}
+}
+$$
+
+$$
+EE=1.67
+$$
+
+**Valor crítico**
+
+Grados de libertad:
+
+$$
+gl=25+20-2=43
+$$
+
+$$
+t_{0.025,43}=2.016
+$$
+
+**Margen de error**
+
+$$
+2.016(1.67)
+$$
+
+$$
+3.37
+$$
+
+**Construcción del intervalo**
+
+$$
+8pm3.37
+$$
+
+Límite inferior:
+
+$$
+4.63
+$$
+
+Límite superior:
+
+$$
+11.37
+$$
+
+**Intervalo de confianza (95%)**
+
+$$
+4.63, 11.37
+$$
+
+**Resultado esperado (aprox)**
+
+$$
+4.6, 11.4
+$$
+
+**Interpretación**
+
+Con un 95% de confianza, la diferencia en los tiempos promedio de aprobación entre la modalidad tradicional y la modalidad digital se encuentra entre 4.6 y 11.4 días.
+
+Como todo el intervalo es positivo y no contiene el cero, existe evidencia de una diferencia significativa entre ambas modalidades.
+
+La modalidad digital presenta tiempos promedio menores, lo que sugiere una mayor eficiencia administrativa.
+
+
+```{r}
+# Datos
+x1 <- 35
+x2 <- 27
+
+s1 <- 6
+s2 <- 5
+
+n1 <- 25
+n2 <- 20
+
+# Desviación estándar combinada
+Sp <- sqrt(((n1-1)*s1^2 + (n2-1)*s2^2) /
+           (n1+n2-2))
+
+# Error estándar
+EE <- Sp * sqrt((1/n1)+(1/n2))
+
+# Valor crítico
+t <- qt(0.975, df=n1+n2-2)
+
+# Diferencia de medias
+dif <- x1 - x2
+
+# Margen de error
+error <- t * EE
+
+# Intervalo
+LI <- dif - error
+LS <- dif + error
+
+cat("Sp =", Sp, "\n")
+cat("Error estándar =", EE, "\n")
+cat("IC 95%:", LI, "-", LS)
+
+```
+
+**Resultados**
+
+Desviación estándar combinada:
+
+$$
+S_p=5.58
+$$
+
+Error estándar:
+
+$$
+EE=1.67
+$$
+
+Límite inferior:
+
+$$
+4.63
+$$
+
+Límite superior:
+
+$$
+11.37
+$$
+
+**Gráfica** 
+
+```{r}
+# Datos
+x1 <- 35
+x2 <- 27
+
+s1 <- 6
+s2 <- 5
+
+n1 <- 25
+n2 <- 20
+
+# Desviación estándar combinada
+Sp <- sqrt(((n1-1)*s1^2 + (n2-1)*s2^2) /
+           (n1+n2-2))
+
+# Error estándar
+EE <- Sp * sqrt((1/n1)+(1/n2))
+
+# Valor crítico
+t <- qt(0.975, df=n1+n2-2)
+
+# Diferencia de medias
+dif <- x1 - x2
+
+# Intervalo
+error <- t * EE
+
+LI <- dif - error
+LS <- dif + error
+
+# Curva normal
+x <- seq(dif - 4*EE,
+         dif + 4*EE,
+         length=1000)
+
+y <- dnorm(x,
+           mean=dif,
+           sd=EE)
+
+# Gráfica
+plot(x,y,
+     type="l",
+     lwd=4,
+     col="darkblue",
+     main="IC 95% Diferencia de Medias",
+     xlab="Diferencia de medias",
+     ylab="Densidad")
+
+# Área del IC
+x_ic <- seq(LI,LS,length=1000)
+y_ic <- dnorm(x_ic,
+              mean=dif,
+              sd=EE)
+
+polygon(c(LI,x_ic,LS),
+        c(0,y_ic,0),
+        col="lightgreen",
+        border="darkgreen")
+
+# Líneas verticales
+abline(v=LI,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=LS,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=dif,
+       col="purple",
+       lwd=4)
+
+# Etiquetas
+text(LI,
+     max(y)*0.25,
+     paste("LI =", round(LI,2)),
+     col="red",
+     pos=4)
+
+text(LS,
+     max(y)*0.25,
+     paste("LS =", round(LS,2)),
+     col="red",
+     pos=2)
+
+text(dif,
+     max(y)*0.95,
+     "Diferencia",
+     col="purple",
+     pos=3)
+
+title(sub="IC 95%: 4.63 - 11.37")
+```
+
+
+# Diferencia de medias (Varianzas desiguales)
+
+**Ejercicio**
+
+La Secretaría de Hacienda desea comparar el tiempo promedio (en días) que tardan dos municipios en aprobar solicitudes de subsidios sociales.
+
+Se toman muestras independientes de cada municipio:
+
+**Municipio A**
+
+$$
+42, 45, 44, 46, 43, 47
+$$
+
+**Municipio B**
+
+$$
+30, 35, 32, 31, 34, 33, 29
+$$
+
+Se desea construir un intervalo de confianza del 95% para la diferencia de medias:
+
+$$
+(mu_A-mu_B)
+$$
+
+sin asumir igualdad de varianzas.
+
+
+**Fórmula**
+
+Para varianzas desiguales (Método de Welch):
+
+$$(bar{x}_1-bar{x}2)pm t{alpha/2,nu}sqrt{frac{s_1^2}{n_1}+frac{s_2^2}{n_2}}$$
+
+**Calcular estadísticas muestrales**
+
+**Municipio A**
+
+$$
+bar{x}_A=44.5
+$$
+
+$$
+s_A^2=3.5
+$$
+
+$$
+n_A=6
+$$
+
+**Municipio B**
+
+$$
+bar{x}_B=32
+$$
+
+$$
+s_B^2=4.667
+$$
+
+$$
+n_B=7
+$$
+
+**Diferencia de medias**
+
+$$
+44.5-32
+$$
+
+$$
+12.5
+$$
+
+**Calcular el error estándar**
+
+$$
+EE=
+sqrt{
+frac{3.5}{6}
++
+frac{4.667}{7}
+}
+$$
+
+$$
+EE=1.119
+$$
+
+**Grados de libertad de Welch**
+
+$$
+nu approx 11
+$$
+
+Valor crítico:
+
+$$
+t_{0.025,11}=2.201
+$$
+
+**Margen de error**
+
+$$
+2.201(1.119)
+$$
+
+$$
+2.46
+$$
+
+**Construir el intervalo**
+
+$$
+12.5pm2.46
+$$
+
+Límite inferior:
+
+$$
+10.04
+$$
+
+Límite superior:
+
+$$
+14.96
+$$
+
+**Intervalo de confianza (95%)**
+
+$$
+10.04, 14.96
+$$
+
+**Resultado esperado (aprox)**
+
+$$
+10.0, 15.0
+$$
+
+**Interpretación**
+
+Con un nivel de confianza del 95%, la diferencia en los tiempos promedio de aprobación de subsidios entre el Municipio A y el Municipio B se encuentra entre 10.04 y 14.96 días.
+
+Como todo el intervalo es positivo y no contiene el valor cero, existe evidencia estadística de que el Municipio A tarda significativamente más tiempo que el Municipio B.
+
+Por lo tanto, el Municipio B presenta una gestión más eficiente en el proceso de aprobación.
+
+
+
+```{r}
+# Datos
+A <- c(42,45,44,46,43,47)
+B <- c(30,35,32,31,34,33,29)
+
+# Estadísticos
+mediaA <- mean(A)
+mediaB <- mean(B)
+
+varA <- var(A)
+varB <- var(B)
+
+nA <- length(A)
+nB <- length(B)
+
+# Error estándar
+EE <- sqrt((varA/nA)+(varB/nB))
+
+# Grados de libertad Welch
+gl <- ((varA/nA + varB/nB)^2) /
+      (((varA/nA)^2/(nA-1)) +
+       ((varB/nB)^2/(nB-1)))
+
+# t crítico
+t <- qt(0.975, df=gl)
+
+# Diferencia
+dif <- mediaA - mediaB
+
+# Intervalo
+error <- t * EE
+
+LI <- dif - error
+LS <- dif + error
+
+cat("IC 95%:",
+    round(LI,2),
+    "-",
+    round(LS,2))
+
+
+```
+
+**Resultados**
+
+Media Municipio A:
+
+$$
+44.5
+$$
+
+Media Municipio B:
+
+$$
+32
+$$
+
+Diferencia:
+
+$$
+12.5
+$$
+
+Error estándar:
+
+$$
+1.119
+$$
+
+Límite inferior:
+
+$$
+10.04
+$$
+
+Límite superior:
+
+$$
+14.96
+$$
+
+**Gráfica**
+
+```{r}
+# Datos
+A <- c(42,45,44,46,43,47)
+B <- c(30,35,32,31,34,33,29)
+
+# Estadísticos
+mediaA <- mean(A)
+mediaB <- mean(B)
+
+varA <- var(A)
+varB <- var(B)
+
+nA <- length(A)
+nB <- length(B)
+
+# Error estándar
+EE <- sqrt((varA/nA)+(varB/nB))
+
+# Grados de libertad Welch
+gl <- ((varA/nA + varB/nB)^2) /
+      (((varA/nA)^2/(nA-1)) +
+       ((varB/nB)^2/(nB-1)))
+
+# t crítico
+t <- qt(0.975, df=gl)
+
+# Diferencia
+dif <- mediaA - mediaB
+
+# Intervalo
+error <- t * EE
+
+LI <- dif - error
+LS <- dif + error
+
+# Curva normal
+x <- seq(dif - 4*EE,
+         dif + 4*EE,
+         length=1000)
+
+y <- dnorm(x,
+           mean=dif,
+           sd=EE)
+
+# Gráfica
+plot(x, y,
+     type="l",
+     lwd=4,
+     col="darkorange",
+     main="IC 95% Diferencia de Medias (Welch)",
+     xlab="Diferencia de medias",
+     ylab="Densidad")
+
+# Área sombreada
+x_ic <- seq(LI, LS, length=1000)
+y_ic <- dnorm(x_ic,
+              mean=dif,
+              sd=EE)
+
+polygon(c(LI,x_ic,LS),
+        c(0,y_ic,0),
+        col="gold",
+        border="darkorange")
+
+# Líneas
+abline(v=LI,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=LS,
+       col="red",
+       lwd=3,
+       lty=2)
+
+abline(v=dif,
+       col="blue",
+       lwd=4)
+
+# Etiquetas
+text(LI,
+     max(y)*0.25,
+     paste("LI =", round(LI,2)),
+     col="red",
+     pos=4)
+
+text(LS,
+     max(y)*0.25,
+     paste("LS =", round(LS,2)),
+     col="red",
+     pos=2)
+
+text(dif,
+     max(y)*0.95,
+     "Diferencia",
+     col="blue",
+     pos=3)
+
+title(sub="IC 95%: 10.04 - 14.96")
+
+```
+
